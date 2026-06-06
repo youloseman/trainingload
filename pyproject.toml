@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trainingload"
+version = "0.1.0"
+description = "Training-load metrics (TSS, CTL/ATL/TSB) and Strava archive parsing — zero runtime dependencies"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Artur", email = "top.raider90@gmail.com" }]
+keywords = [
+    "cycling",
+    "running",
+    "swimming",
+    "triathlon",
+    "strava",
+    "tss",
+    "ctl",
+    "atl",
+    "tsb",
+    "training-load",
+    "training-stress-score",
+    "performance-management-chart",
+    "sports-science",
+    "fitness",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://getmotus.fit"
+Repository = "https://github.com/youloseman/trainingload"
+Issues = "https://github.com/youloseman/trainingload/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trainingload"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+files = ["src"]
